@@ -1,5 +1,18 @@
 
 """ 
+When you pick k cards from either end of the array, you're actually leaving behind n - k consecutive cards in the middle that you didn't pick.
+
+For example, with cards = [2,11,4,5,3,9,2] and k = 3:
+
+Every possible way to pick 3 cards from the ends corresponds to a different window of 4 cards (n - k = 7 - 3 = 4) in the middle that we're NOT picking.
+--- 
+Why This Matters:
+
+* Since we know the total sum of all cards, we can calculate:
+! **Sum of picked cards = Total sum - Sum of unpicked cards** 
+* So to maximize the sum of picked cards, we need to minimize the sum of unpicked cards.
+* This transforms the problem: instead of trying all combinations of picking from ends, we find the minimum sum of any window of size n - k.
+
 # > 这道题 与 1658 非常类似
 > 使之变成固定滑动窗口问题的关键的转换
 * 从两边选择卡片，选择 k 张，卡片的总数量为 n 张，即有 n - k 张不被选择。
